@@ -1,6 +1,6 @@
 bin_PROGRAMS = memcached
 pkginclude_HEADERS = protocol_binary.h xxhash.h
-noinst_PROGRAMS = memcached-debug sizes testapp timedrun
+noinst_PROGRAMS = sizes testapp timedrun #memcached-debug
 
 BUILT_SOURCES=
 
@@ -151,7 +151,7 @@ test_basic_tls:
 	fi
 endif
 
-test:	memcached-debug sizes testapp
+test:	memcached-debug sizes testapp 
 	$(builddir)/sizes
 	$(builddir)/testapp
 if ENABLE_TLS

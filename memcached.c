@@ -2955,11 +2955,11 @@ static void drive_machine(conn *c) {
     int nreqs = settings.reqs_per_event;
     int res;
     const char *str;
-#ifdef HAVE_ACCEPT4
-    static int  use_accept4 = 1;
-#else
+// #ifdef HAVE_ACCEPT4
+//     static int  use_accept4 = 1;
+// #else
     static int  use_accept4 = 0;
-#endif
+// #endif
 
     assert(c != NULL);
 
@@ -4668,9 +4668,13 @@ int main (int argc, char **argv) {
     bool do_daemonize = false;
     bool preallocate = false;
     int maxcore = 0;
+#if 0 /* FIXME(FN): chcore not support */
     char *username = NULL;
+#endif
     char *pid_file = NULL;
+#if 0 /* FIXME(FN): chcore not support */
     struct passwd *pw;
+#endif
     struct rlimit rlim;
     char *buf;
     char unit = '\0';
@@ -5028,7 +5032,9 @@ int main (int argc, char **argv) {
             }
             break;
         case 'u':
+#if 0 /* FIXME(FN): chcore not support */
             username = optarg;
+#endif
             break;
         case 'P':
             pid_file = optarg;
@@ -5778,7 +5784,7 @@ int main (int argc, char **argv) {
      * If needed, increase rlimits to allow as many connections
      * as needed.
      */
-
+#if 0 // FIXME(FN): chcore not support getrlimit
     if (getrlimit(RLIMIT_NOFILE, &rlim) != 0) {
         fprintf(stderr, "failed to getrlimit number of files\n");
         exit(EX_OSERR);
@@ -5789,11 +5795,13 @@ int main (int argc, char **argv) {
 #ifndef MEMCACHED_DEBUG
             fprintf(stderr, "failed to set rlimit for open files. Try starting as root or requesting smaller maxconns value.\n");
             exit(EX_OSERR);
-#endif
         }
+#endif
     }
+#endif
 
     /* lose root privileges if we have them */
+#if 0 /* FIXME(FN): chcore not support */
     if (getuid() == 0 || geteuid() == 0) {
         if (username == 0 || *username == '\0') {
             fprintf(stderr, "can't run as root without the -u switch\n");
@@ -5822,7 +5830,7 @@ int main (int argc, char **argv) {
             exit(EX_OSERR);
         }
     }
-
+#endif
     /* Initialize Sasl if -S was specified */
     if (settings.sasl) {
         init_sasl();
